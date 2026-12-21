@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Himalayan@virus.com</title>
+  <style>
+    body {
+      background-color: #E9C5A2;
+      color: #1A4C59;
+      font-family: Georgia, serif;
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 24px;
+      font-weight: bold;
+      margin: 5px 0;
+    }
+
+    .logo {
+      width: 50px;
+      height: 50px;
+      object-fit: cover;
+      margin: 5px 0;
+    }
+
+    .subtitle {
+      font-size: 20px;
+      font-weight: bold;
+      max-width: 280px;
+      margin: 9px 0;
+    }
+
+    #prompt-display {
+      font-size: 20px;
+      max-width: 320px;
+      margin: 12px 0;
+      min-height: 50px;
+    }
+
+    button {
+      font-family: Georgia, serif;
+      font-size: 20px;
+      color: #1A4C59;
+      background-color: #E9C5A2;
+      border: 2px solid #1A4C59;
+      padding: 8px 18px;
+      cursor: pointer;
+      margin: 14px 0;
+      border-radius: 4px;
+    }
+
+    button:hover {
+      background-color: #1A4C59;
+      color: #E9C5A2;
+    }
+
+    .start-label {
+      font-size: 16px;
+      font-weight: bold;
+      margin: 15px 0 10px 0;
+    }
+
+    textarea {
+      font-family: Georgia, serif;
+      font-size: 16px;
+      color: #E9C5A2;
+      background-color: #1A4C59;
+      width: 90%;
+      max-width: 600px;
+      height: 350px;
+      padding: 15px;
+      border: none;
+      border-radius: 4px;
+      resize: vertical;
+      box-sizing: border-box;
+    }
+
+    textarea:focus {
+      outline: 2px solid #1A4C59;
+    }
+
+    #word-count {
+      background-color: #E8C69F;
+      color: #1B4954;
+      font-size: 15px;
+      margin: 10px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>RightPromptr</h1>
+
+  <img src="IMG_1535.PNG" alt="Logo" class="logo" onerror="this.style.display='none'">
+
+  <div class="subtitle">Use me instead of AI :)</div>
+
+  <div id="prompt-display">Prompts will appear here(p.s. Be sure to press the save button!</div>
+
+  <button onclick="generatePrompt()">click me twin</button>
+
+  <div class="start-label">You can start writing here~</div>
+
+  <textarea id="story-box" oninput="updateWordCount()"></textarea>
+
+  <div id="word-count">Words: 0</div>
+
+  <button onclick="saveStory()">Save</button>
+
+  <script>
+    const prompts = [
+      "Enemies to lovers",
+      "Whimsical fairy stumbles into the city",
+      "Turn a horrror concept into a comedy",
+      "A date with your fictional crush",
+      "Things you wish you said at the right time",
+      "Vent space",
+      "Grocery list",
+      "Summarise the latest movie/show/video you watched",
+      "Not a prompt but im reading the hunger games and its soooo good",
+      "Love letter to a close one",
+      "The ingredients for THE perfect sandwich",
+      "Damsel in shining armour and her Knight in distress",
+      "Cinderella, but her fairy godmother never appears"
+    ];
+
+    function generatePrompt() {
+      const randomIndex = Math.floor(Math.random() * prompts.length);
+      document.getElementById("prompt-display").textContent = prompts[randomIndex];
+    }
+
+    function updateWordCount() {
+      const text = document.getElementById("story-box").value.trim();
+      const count = text === "" ? 0 : text.split(/\s+/).length;
+      document.getElementById("word-count").textContent = "Words: " + count;
+    }
+
+    function saveStory() {
+      const box = document.getElementById("story-box");
+      const userText = box.value.trim();
+
+      if (userText) {
+        const blob = new Blob([userText + "\n"], { type: "text/plain" });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = "story.txt";
+        link.click();
+        URL.revokeObjectURL(link.href);
+
+        box.value = "";
+        updateWordCount();
+      }
+    }
+  </script>
+
+</body>
+</html>
